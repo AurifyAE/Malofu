@@ -89,7 +89,7 @@ const SystemClock = () => {
             },
             fontWeight: 600,
             letterSpacing: "2px",
-            color: "#FFEDA5", // Champagne Gold
+            color: "#1A1A1A", // Dark black
             textShadow: "0 2px 12px rgba(0, 0, 0, 0.6)",
             lineHeight: "1",
           }}
@@ -103,7 +103,7 @@ const SystemClock = () => {
               xs: "12px",
               sm: "1vw",
             },
-            color: "#F5E6C8", // Warm Champagne
+            color: "#1A1A1A", // Warm Champagne
             letterSpacing: "2px",
             fontWeight: 500,
             lineHeight: "1",

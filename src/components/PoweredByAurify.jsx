@@ -25,10 +25,10 @@ const PoweredByAurify = () => {
           fontSize: { xs: "15px", md: "1.2vw" },
 
           fontWeight: 500,
-          color: "rgba(245, 230, 200, 0.8)",
+          color: "rgba(26, 26, 26, 0.85)",
           transition: "color 0.3s ease",
           "&:hover": {
-            color: "#FFF3D6",
+            color: "#1A1A1A",
           },
           display: "flex",
           alignItems: "center",
