@@ -262,9 +262,9 @@ function TvScreen() {
           padding="1vw"
           gap="1vw"
         >
+          <WorldClockHorizontal />
           <SystemClock />
 
-          <WorldClockHorizontal />
           <SpotRate />
           <PoweredByAurify />
         </Grid>
