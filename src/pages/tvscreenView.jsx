@@ -14,7 +14,8 @@ import { useSpotRate } from "../context/SpotRateContext";
 import mainLogo from "/images/logo.svg";
 import SystemClock from "../components/SystemClock";
 import WorldClockHorizontal from "../components/WorldClock";
-import CommodityTable from "../components/CommodityTable";
+// import CommodityTable from "../components/CommodityTable";
+import GoldSlider from "../components/GoldSlider";
 import BuyerSeller from "../components/BuyerSeller";
 import PoweredByAurify from "../components/PoweredByAurify";
 
@@ -290,7 +291,8 @@ function TvScreen() {
             <img src={mainLogo} alt="" className="object-contain w-full" />
           </Box>
 
-          <CommodityTable items={commodities} />
+          {/* <CommodityTable items={commodities} /> */}
+          <GoldSlider />
         </Grid>
 
         <Grid
