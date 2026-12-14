@@ -31,7 +31,7 @@ jobs:
           VITE_APP_SOCKET_SECRET_KEY: ${{ secrets.VITE_APP_SOCKET_SECRET_KEY }}
 
       # 4. Prepare Amber-Zahrat folder
-      - name: Prepare Amber-Zahrat folder
+      - name: Prepare Malofu folder
         uses: appleboy/ssh-action@v1.0.3
         with:
           host: ${{ secrets.EC2_HOST }}
