@@ -22,11 +22,7 @@ const SLIDES = [
     credit: "Photo: B7khSy, CC BY 3.0, cropped",
   },
   { src: "/images/slides/bars-and-coins.png", alt: "Gold bars and coins" },
-  {
-    src: "/images/slides/minted-bar-1g.jpg",
-    alt: "1 g minted gold bar",
-    fit: "contain",
-  },
+ 
 ];
 
 const DELAY = 4000; // time each slide rests, in ms
