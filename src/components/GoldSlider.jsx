@@ -8,21 +8,13 @@ import "swiper/css/pagination";
 
 // Files live in public/images/slides. Add, remove or replace entries here.
 // Use `fit: "contain"` for a photo on black that must not be cropped.
-// gold-bars.png and bars-and-coins.png are from Unsplash (Unsplash License).
-// cast-bars.jpg (CC0), minted-bar-1g.jpg (CC0) and minted-bar-100g.jpg
-// (CC BY 3.0, keep its `credit`) are from Wikimedia Commons.
 const SLIDES = [
-  { src: "/images/slides/gold-bars.png", alt: "Fine gold bars" },
-  { src: "/images/slides/minted-bar.png", alt: "Minted gold bar", fit: "contain" },
-  { src: "/images/slides/cast-bars.jpg", alt: "Cast gold bars" },
-  {
-    src: "/images/slides/minted-bar-100g.jpg",
-    alt: "100 g minted gold bar",
-    fit: "contain",
-    credit: "Photo: B7khSy, CC BY 3.0, cropped",
-  },
-  { src: "/images/slides/bars-and-coins.png", alt: "Gold bars and coins" },
- 
+  { src: "/images/slides/pamp-fortuna-bar.jpg", alt: "PAMP Suisse Lady Fortuna 100g gold bar" },
+  { src: "/images/slides/gold-bars-stacked.jpg", alt: "Stacked 1kg fine gold bullion bars" },
+  { src: "/images/slides/swiss-minted-bars.jpg", alt: "Swiss minted 999.9 fine gold bars" },
+  { src: "/images/slides/pamp-bars-collection.jpg", alt: "PAMP Suisse minted and cast gold bars" },
+  { src: "/images/slides/kilo-cast-gold-bars.jpg", alt: "1000g fine gold cast bars" },
+  { src: "/images/slides/fine-gold-bars.jpg", alt: "Fine 999.9 gold bars" },
 ];
 
 const DELAY = 4000; // time each slide rests, in ms
@@ -84,7 +76,7 @@ const GoldSlider = () => {
         modules={[Autoplay, EffectFade, Pagination]}
         effect="fade"
         fadeEffect={{ crossFade: true }}
-        loop
+        rewind
         speed={FADE}
         autoplay={{ delay: DELAY, disableOnInteraction: false }}
         pagination={{ clickable: true }}
