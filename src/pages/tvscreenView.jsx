@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useState } from "react";
-import { Grid, Paper, Typography, Box, useMediaQuery } from "@mui/material";
+import { Paper, Typography, Box, useMediaQuery } from "@mui/material";
 import SpotRate from "../components/SpotRate";
 import NewsTicker from "../components/News";
 
@@ -208,6 +208,7 @@ function TvScreen() {
         color: "white",
         pb: { xs: "0", md: "3vw" },
         display: "flex",
+        flexDirection: "column",
         alignItems: "center",
         justifyContent: "center",
         backgroundColor: "#000",
@@ -237,78 +238,115 @@ function TvScreen() {
         />
       </Box>
 
-      {/* Grid */}
-
-      <Grid
-        container
-        spacing={10}
-        minHeight="100%"
-        alignItems="center"
-        justifyContent="space-between"
-        flexWrap="wrap"
-        zIndex="1"
-        position="relative"
-        margin="0"
-        padding={{ xs: "20px 2vw 0 2vw", md: "2.5vw 2vw 0 2vw" }}
-        width="100%"
+      {/* Main Content Grid */}
+      <Box
+        sx={{
+          display: "grid",
+          gridTemplateColumns: { xs: "1fr", md: "1fr 1fr" },
+          columnGap: { xs: "0", md: "2.5vw" },
+          rowGap: { xs: "18px", md: "1.2vw" },
+          alignItems: "center",
+          zIndex: 1,
+          position: "relative",
+          width: "100%",
+          padding: { xs: "20px 4vw 10px 4vw", md: "1.5vw 2.5vw 0.5vw 2.5vw" },
+        }}
       >
-        <Grid
-          xs={12}
-          md={6}
-          display="flex"
-          height="100%"
-          alignItems="center"
-          flexDirection="column"
-          justifyContent="spaceBetween"
-          padding="1vw"
-          gap="1vw"
+        {/* Row 1 Left: World Clock & System Clock */}
+        <Box
+          sx={{
+            display: "flex",
+            flexDirection: "column",
+            alignItems: "center",
+            justifyContent: "center",
+            gap: { xs: "12px", md: "1vw" },
+            width: "100%",
+          }}
         >
           <WorldClockHorizontal />
           <SystemClock />
+        </Box>
 
-          <SpotRate />
-          <PoweredByAurify />
-        </Grid>
-        {/* Side: SpotRate & Date Time */}
-        <Grid
-          xs={12}
-          md={6}
-          padding={{ xs: "1vw", md: "0 2vw 0 1vw" }}
-          gap={{ xs: "15px", md: "1.2vw" }}
-          display="flex"
-          justifyContent="center"
-          alignItems="center"
-          flexDirection="column"
+        {/* Row 1 Right: Brand Logo */}
+        <Box
+          sx={{
+            display: "flex",
+            justifyContent: "center",
+            alignItems: "center",
+            width: "100%",
+            order: { xs: -1, md: 0 },
+          }}
         >
           <Box
             sx={{
               height: "auto",
-              width: { xs: "40vw", sm: "26vw" },
-              marginTop: { xs: "0", md: "-0.8vw" },
-              marginBottom: { xs: "15px", sm: "0vw" },
+              width: { xs: "50vw", sm: "26vw" },
             }}
           >
-            <img src={mainLogo} alt="" className="object-contain w-full" />
+            <img src={mainLogo} alt="Malofu Gold & Diamonds" className="object-contain w-full" />
           </Box>
+        </Box>
 
-          {/* <CommodityTable items={commodities} /> */}
-          <GoldSlider />
-        </Grid>
-
-        <Grid
-          md={12}
+        {/* Row 2 Left: SpotRate */}
+        <Box
           sx={{
-            mt: { xs: "20px", md: "0" },
-            position: { xs: "unset", md: "fixed" },
-            zIndex: "1",
-            bottom: "0",
             width: "100%",
-            left: "0",
+            alignSelf: "stretch",
+            display: "flex",
+            alignItems: "center",
           }}
         >
-          <NewsTicker newsItems={news} />
-        </Grid>
-      </Grid>
+          <SpotRate />
+        </Box>
+
+        {/* Row 2 Right: GoldSlider (aligned horizontally & matched in height to SpotRate) */}
+        <Box
+          sx={{
+            position: "relative",
+            width: "100%",
+            alignSelf: "stretch",
+            minHeight: { xs: "55vw", md: "20vw" },
+          }}
+        >
+          <Box
+            sx={{
+              position: { xs: "relative", md: "absolute" },
+              inset: { md: 0 },
+              width: "100%",
+              height: { xs: "55vw", md: "100%" },
+            }}
+          >
+            <GoldSlider />
+          </Box>
+        </Box>
+
+        {/* Row 3: Powered by Aurify */}
+        <Box
+          sx={{
+            gridColumn: { xs: "1", md: "1 / -1" },
+            display: "flex",
+            justifyContent: "center",
+            alignItems: "center",
+            width: "100%",
+          }}
+        >
+          <PoweredByAurify />
+        </Box>
+      </Box>
+
+      {/* Bottom News Ticker */}
+      <Box
+        sx={{
+          mt: { xs: "16px", md: "0" },
+          position: { xs: "unset", md: "fixed" },
+          zIndex: 1,
+          bottom: 0,
+          width: "100%",
+          left: 0,
+        }}
+      >
+        <NewsTicker newsItems={news} />
+      </Box>
     </Box>
   );
 }

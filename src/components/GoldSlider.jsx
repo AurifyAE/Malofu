@@ -71,7 +71,7 @@ const GoldSlider = () => {
     <Box
       sx={{
         width: "100%",
-        height: { xs: "55vw", md: "26vw" },
+        height: "100%",
         borderRadius: "1.5vw",
         overflow: "hidden",
         border: "1px solid rgba(200, 160, 80, 0.55)",
