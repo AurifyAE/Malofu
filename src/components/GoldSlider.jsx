@@ -20,6 +20,12 @@ const SLIDES = [
 const DELAY = 4000; // time each slide rests, in ms
 const FADE = 1200; // cross-fade between slides, in ms
 
+const SWIPER_MODULES = [Autoplay, EffectFade, Pagination];
+const FADE_EFFECT = { crossFade: true };
+const AUTOPLAY_CONFIG = { delay: DELAY, disableOnInteraction: false };
+const PAGINATION_CONFIG = { clickable: true };
+const SWIPER_STYLE = { width: "100%", height: "100%" };
+
 // A band of gold light that sweeps across the slide as it appears.
 const shine = keyframes`
   from { transform: translateX(-120%); }
@@ -73,14 +79,18 @@ const GoldSlider = () => {
       }}
     >
       <Swiper
-        modules={[Autoplay, EffectFade, Pagination]}
+        key="gold-swiper-rewind"
+        modules={SWIPER_MODULES}
         effect="fade"
-        fadeEffect={{ crossFade: true }}
+        fadeEffect={FADE_EFFECT}
         rewind
+        roundLengths
+        observer
+        observeParents
         speed={FADE}
-        autoplay={{ delay: DELAY, disableOnInteraction: false }}
-        pagination={{ clickable: true }}
-        style={{ width: "100%", height: "100%" }}
+        autoplay={AUTOPLAY_CONFIG}
+        pagination={PAGINATION_CONFIG}
+        style={SWIPER_STYLE}
       >
         {SLIDES.map((slide) => (
           <SwiperSlide key={slide.src}>

@@ -21,7 +21,6 @@ import PoweredByAurify from "../components/PoweredByAurify";
 
 function TvScreen() {
   const [showLimitModal, setShowLimitModal] = useState(false);
-  const [dateTime, setDateTime] = useState(new Date());
   const [serverURL, setServerURL] = useState("");
   const [news, setNews] = useState([]);
   const [marketData, setMarketData] = useState({});
@@ -191,14 +190,6 @@ function TvScreen() {
     checkWidth();
     window.addEventListener("resize", checkWidth);
     return () => window.removeEventListener("resize", checkWidth);
-  }, []);
-
-  useEffect(() => {
-    const interval = setInterval(() => {
-      setDateTime(new Date());
-    }, 1000);
-
-    return () => clearInterval(interval);
   }, []);
 
   return (
